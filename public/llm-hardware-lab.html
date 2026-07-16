@@ -102,18 +102,22 @@ a { color: inherit; }
 }
 .header-actions { display: inline-flex; align-items: center; gap: 10px; }
 .language-toggle {
-  min-width: 42px;
-  height: 34px;
-  padding: 0 11px;
-  border: 1px solid var(--ink);
+  min-width: 76px;
+  height: 36px;
+  padding: 0 13px;
+  border: 2px solid var(--ink);
   border-radius: 999px;
-  color: var(--white);
-  background: var(--ink);
-  font-size: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.06em;
-  transition: transform 160ms ease, background 160ms ease;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
-.language-toggle:hover { transform: translateY(-1px); background: #222222; }
+.language-toggle:hover { transform: translate(-1px, -1px); background: var(--white); box-shadow: 4px 4px 0 var(--ink); }
+.language-toggle:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #1ba673; box-shadow: 0 0 0 5px #e8ffea; }
 
 .hero {
@@ -715,7 +719,7 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
     document.querySelectorAll("[data-i18n]").forEach((element) => { element.textContent = tr(element.dataset.i18n); });
     document.querySelectorAll("[data-i18n-aria]").forEach((element) => { element.setAttribute("aria-label", tr(element.dataset.i18nAria)); });
     const toggle = document.querySelector("#language-toggle");
-    if (toggle) { toggle.textContent = CURRENT_LANGUAGE === "zh" ? "EN" : "中文"; toggle.setAttribute("aria-label", tr("toggleLabel")); }
+  if (toggle) { toggle.textContent = "EN ⇄ 中"; toggle.setAttribute("aria-label", tr("toggleLabel")); }
   }
   var LOCAL_QUANT_IDS = ["q4", "q5", "q8", "fp16"];
   var CUDA_QUANT_IDS = ["q4", "q5", "q8", "fp8", "fp16"];
@@ -1517,6 +1521,26 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
   function currentSearch() {
     return typeof location === "undefined" ? "" : location.search;
   }
+  function displayModelHelp(model) {
+    if (CURRENT_LANGUAGE === "zh") return `${model.architecture === "moe" ? `MoE · 总参数 ${model.totalParamsB}B / 激活 ${model.activeParamsB}B` : `Dense · ${model.totalParamsB}B`} · ${model.useCase}`;
+    return `${model.architecture === "moe" ? `MoE · ${model.totalParamsB}B total / ${model.activeParamsB}B active` : `Dense · ${model.totalParamsB}B`} · Local assistant, agent, coding, and RAG workloads`;
+  }
+  function displayPlatformName(platform) {
+    if (CURRENT_LANGUAGE === "zh") return platform.name;
+    return platform.name.replaceAll("迷你主机", "Mini PC").replaceAll("大内存", "high-memory").replaceAll("独显", "discrete GPU");
+  }
+  function displayPlatformNote(platform) {
+    if (CURRENT_LANGUAGE === "zh") return platform.caveat;
+    return platform.type === "mini" ? "CPU and memory bandwidth are the main constraints; best for compact local workloads." : "Check memory headroom, bandwidth, thermals, and backend support before deployment.";
+  }
+  function displayPlatformTypeLabel(type) {
+    if (CURRENT_LANGUAGE === "zh") return type.label;
+    return { all: "All platforms", apple: "Apple Silicon", nvidia: "NVIDIA GPUs", "amd-apu": "AMD high-memory APUs", mini: "Budget mini PCs" }[type.id] ?? type.label;
+  }
+  function displayQuantLabel(quant) {
+    if (CURRENT_LANGUAGE === "zh") return quant.label;
+    return { q4: "Q4_K_M · Recommended", q5: "Q5_K_M · Higher quality", q8: "Q8_0 · Near-original", fp16: "FP16 · Full precision", mlx4: "MLX 4-bit · Apple" }[quant.id] ?? quant.label;
+  }
   function init() {
     const elements = {
       model: document.querySelector("#model-select"),
@@ -1554,8 +1578,8 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
     };
     const populateControls = () => {
       elements.model.innerHTML = MODELS.map((model) => `<option value="${escapeHtml(model.id)}">${escapeHtml(model.name)} \xB7 ${model.architecture === "moe" ? `MoE / \u6FC0\u6D3B ${model.activeParamsB}B` : `${model.totalParamsB}B`}</option>`).join("");
-      elements.quant.innerHTML = QUANTIZATIONS.map((quant) => `<option value="${escapeHtml(quant.id)}">${escapeHtml(quant.label)}</option>`).join("");
-      elements.platformFilter.innerHTML = PLATFORM_TYPES.map((type) => `<button class="chip" type="button" data-platform-type="${type.id}" aria-pressed="false">${escapeHtml(type.label)}</button>`).join("");
+      elements.quant.innerHTML = QUANTIZATIONS.map((quant) => `<option value="${escapeHtml(quant.id)}">${escapeHtml(displayQuantLabel(quant))}</option>`).join("");
+      elements.platformFilter.innerHTML = PLATFORM_TYPES.map((type) => `<button class="chip" type="button" data-platform-type="${type.id}" aria-pressed="false">${escapeHtml(displayPlatformTypeLabel(type))}</button>`).join("");
     };
     const getVisiblePlatforms = () => state.platform === "all" ? PLATFORMS : PLATFORMS.filter((platform) => platform.type === state.platform);
     const getRanked = () => {
@@ -1570,7 +1594,7 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
     const renderControls = () => {
       const model = MODELS.find((item) => item.id === state.model);
       elements.model.value = state.model;
-      elements.modelHelp.textContent = `${model.architecture === "moe" ? `MoE \xB7 \u603B\u53C2\u6570 ${model.totalParamsB}B / \u6FC0\u6D3B ${model.activeParamsB}B` : `Dense \xB7 ${model.totalParamsB}B`} \xB7 ${model.useCase}`;
+      elements.modelHelp.textContent = displayModelHelp(model);
       elements.quant.value = state.quant;
       elements.context.max = String(model.maxContextK);
       elements.context.value = String(state.context);
@@ -1593,7 +1617,7 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
       }
       const fit = fitMeta(best.fit.status);
       const budgetCopy = best.platform.priceCny <= state.budget ? `${tr("budgetRemaining")} ${formatCny(state.budget - best.platform.priceCny)}` : `${tr("overBudget")} ${formatCny(best.platform.priceCny - state.budget)}`;
-      const headline = best.fit.status === "unsupported" ? "\u5F53\u524D\u5E73\u53F0\u4E0D\u652F\u6301\u6240\u9009\u683C\u5F0F" : best.fit.status === "unavailable" ? "\u5F53\u524D\u6CA1\u6709\u53EF\u9760\u7684\u5355\u673A\u65B9\u6848" : best.platform.name;
+      const headline = best.fit.status === "unsupported" ? (CURRENT_LANGUAGE === "zh" ? "\u5F53\u524D\u5E73\u53F0\u4E0D\u652F\u6301\u6240\u9009\u683C\u5F0F" : "Selected format is not supported") : best.fit.status === "unavailable" ? (CURRENT_LANGUAGE === "zh" ? "\u5F53\u524D\u6CA1\u6709\u53EF\u9760\u7684\u5355\u673A\u65B9\u6848" : "No reliable single-machine option") : displayPlatformName(best.platform);
       const subhead = best.fit.status === "unsupported" ? `${best.platform.backend} \u672A\u58F0\u660E\u652F\u6301 ${QUANTIZATIONS.find((q) => q.id === state.quant).shortLabel}\uFF0C\u8BF7\u6539\u7528 Q4/Q5/Q8 \u6216\u5207\u6362 CUDA \u5E73\u53F0\u3002` : best.fit.status === "unavailable" ? `${model.shortName} \u9700\u8981\u66F4\u591A\u53EF\u7528\u5185\u5B58\uFF0C\u53EF\u964D\u4F4E\u7CBE\u5EA6/\u4E0A\u4E0B\u6587\u6216\u8F6C\u5411\u591A\u673A\u65B9\u6848\u3002` : best.platform.bestFor;
       const speedWidth = Math.min(96, Math.max(4, best.speed.mid / 180 * 100));
       elements.heroResult.innerHTML = `
@@ -1617,7 +1641,7 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
           <div>
             <div class="speed-rail" style="--speed-width:${speedWidth}%"><i></i></div>
             <div class="speed-range"><span>${best.speed.low || 0} ${tr("low")}</span><span>${best.speed.high || 0} ${tr("high")}</span></div>
-            <p>${escapeHtml(best.platform.caveat)}</p>
+            <p>${escapeHtml(displayPlatformNote(best.platform))}</p>
           </div>
         </aside>
       </article>`;
@@ -1632,7 +1656,7 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
         return `
           <button class="platform-card" type="button" data-platform-id="${result.platform.id}" aria-pressed="${selected}">
             <span class="card-rank">#${String(index + 1).padStart(2, "0")} \xB7 SCORE ${result.score}</span>
-            <h4>${escapeHtml(result.platform.name)}</h4>
+            <h4>${escapeHtml(displayPlatformName(result.platform))}</h4>
             <p class="card-backend">${escapeHtml(result.platform.backend)} \xB7 <span class="fit-badge ${result.fit.status}">${fit.label}</span></p>
             <div class="card-metrics">
               <div><span>${tr("estimatedSpeed")}</span><strong>${formatTps(result.speed)} t/s</strong></div>
@@ -1640,7 +1664,7 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
               <div><span>${tr("systemMemory")}</span><strong>${formatGb(result.platform.usableMemoryGb)}</strong></div>
               <div><span>${tr("bandwidth")}</span><strong>${result.platform.bandwidthGbS} GB/s</strong></div>
             </div>
-            <p class="card-note">${escapeHtml(result.fit.status === "unsupported" ? `${result.platform.backend} \u672A\u58F0\u660E\u652F\u6301\u6240\u9009\u91CF\u5316\u683C\u5F0F\u3002` : result.platform.caveat)}</p>
+            <p class="card-note">${escapeHtml(CURRENT_LANGUAGE === "zh" ? (result.fit.status === "unsupported" ? `${result.platform.backend} \u672A\u58F0\u660E\u652F\u6301\u6240\u9009\u91CF\u5316\u683C\u5F0F\u3002` : result.platform.caveat) : displayPlatformNote(result.platform))}</p>
           </button>`;
       }).join("") : `<div class="empty-state">${tr("noCandidates")}</div>`;
     };
