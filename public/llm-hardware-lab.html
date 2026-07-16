@@ -100,6 +100,20 @@ a { color: inherit; }
   letter-spacing: 0;
   text-transform: none;
 }
+.header-actions { display: inline-flex; align-items: center; gap: 10px; }
+.language-toggle {
+  min-width: 42px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--white);
+  background: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  transition: transform 160ms ease, background 160ms ease;
+}
+.language-toggle:hover { transform: translateY(-1px); background: #222222; }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #1ba673; box-shadow: 0 0 0 5px #e8ffea; }
 
 .hero {
@@ -433,15 +447,18 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
 }</style>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到主要内容</a>
+    <a class="skip-link" href="#main" data-i18n="skipLink">跳到主要内容</a>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="LLM Hardware Lab 首页">
         <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTciIGZpbGw9IiNkOGZmNTkiLz4KICA8cGF0aCBkPSJNMTcgMThoMTF2OGg4di04aDExdjI4SDM2di05aC04djlIMTdWMThabTExIDEwdjdoOHYtN2gtOFoiIGZpbGw9IiMxNzE3MTQiLz4KICA8Y2lyY2xlIGN4PSI0NyIgY3k9IjE3IiByPSI1IiBmaWxsPSIjZmY3NzU1IiBzdHJva2U9IiMxNzE3MTQiIHN0cm9rZS13aWR0aD0iMyIvPgo8L3N2Zz4K" alt="" width="34" height="34">
         <span>LLM <b>Hardware Lab</b></span>
       </a>
-      <div class="header-meta">
-        <span class="live-dot" aria-hidden="true"></span>
-        数据更新 · 2026.07
+      <div class="header-actions">
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="切换到英文">EN</button>
+        <div class="header-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-i18n="dataUpdated">数据更新 · 2026.07</span>
+        </div>
       </div>
     </header>
 
@@ -449,14 +466,14 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
       <section class="hero" id="top" aria-labelledby="page-title">
         <div class="hero-copy">
           <p class="eyebrow">LOCAL INFERENCE DECISION TOOL</p>
-          <h1 id="page-title">别只问“能不能跑”。<br><em>要问跑得值不值。</em></h1>
-          <p class="lede">把模型参数、量化、上下文、内存带宽与整机成本放进同一把尺子。先估容量，再看速度，最后算投入。</p>
+          <h1 id="page-title"><span data-i18n="heroTitleA">别只问“能不能跑”。</span><br><em data-i18n="heroTitleB">要问跑得值不值。</em></h1>
+          <p class="lede" data-i18n="heroLede">把模型参数、量化、上下文、内存带宽与整机成本放进同一把尺子。先估容量，再看速度，最后算投入。</p>
           <div class="hero-actions">
             <button class="button button-primary" id="share-button" type="button">
-              <span>复制当前方案</span>
+              <span data-i18n="share">复制当前方案</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8M13 7l5 5-5 5"/></svg>
             </button>
-            <button class="button button-ghost" id="reset-button" type="button">恢复默认</button>
+            <button class="button button-ghost" id="reset-button" type="button" data-i18n="reset">恢复默认</button>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
@@ -476,21 +493,21 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
       <section class="decision-shell" aria-labelledby="decision-title">
         <div class="section-kicker">
           <span>01</span>
-          <h2 id="decision-title">设定你的部署目标</h2>
-          <p>所有结果会即时重算</p>
+          <h2 id="decision-title" data-i18n="decisionTitle">设定你的部署目标</h2>
+          <p data-i18n="recalculate">所有结果会即时重算</p>
         </div>
 
         <div class="control-panel">
           <div class="control control-wide">
-            <label for="model-select">运行哪个模型？</label>
+            <label for="model-select" data-i18n="modelLabel">运行哪个模型？</label>
             <div class="select-wrap">
               <select id="model-select" name="model" aria-describedby="model-help"></select>
             </div>
-            <p class="control-help" id="model-help">选择后会显示模型架构、参数与适用场景</p>
+            <p class="control-help" id="model-help" data-i18n="modelHelp">选择后会显示模型架构、参数与适用场景</p>
           </div>
 
           <div class="control">
-            <label for="quant-select">量化精度</label>
+            <label for="quant-select" data-i18n="quantLabel">量化精度</label>
             <div class="select-wrap">
               <select id="quant-select" name="quantization"></select>
             </div>
@@ -498,16 +515,16 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
 
           <div class="control range-control">
             <div class="control-heading">
-              <label for="context-input">上下文长度</label>
+              <label for="context-input" data-i18n="contextLabel">上下文长度</label>
               <output id="context-output" for="context-input">8K</output>
             </div>
             <input id="context-input" name="context" type="range" min="4" max="128" step="4" value="8">
-            <div class="range-scale"><span>4K</span><span>模型上限</span></div>
+            <div class="range-scale"><span>4K</span><span data-i18n="modelLimit">模型上限</span></div>
           </div>
 
           <div class="control range-control">
             <div class="control-heading">
-              <label for="budget-input">整机预算</label>
+              <label for="budget-input" data-i18n="budgetLabel">整机预算</label>
               <output id="budget-output" for="budget-input">¥20,000</output>
             </div>
             <input id="budget-input" name="budget" type="range" min="3000" max="100000" step="1000" value="20000">
@@ -515,19 +532,19 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
           </div>
 
           <div class="control">
-            <label for="priority-select">优先考虑</label>
+            <label for="priority-select" data-i18n="priorityLabel">优先考虑</label>
             <div class="select-wrap">
               <select id="priority-select" name="priority">
-                <option value="balanced">综合平衡</option>
-                <option value="value">性价比</option>
-                <option value="speed">生成速度</option>
-                <option value="capacity">大内存容量</option>
+                <option value="balanced" data-i18n="priorityBalanced">综合平衡</option>
+                <option value="value" data-i18n="priorityValue">性价比</option>
+                <option value="speed" data-i18n="prioritySpeed">生成速度</option>
+                <option value="capacity" data-i18n="priorityCapacity">大内存容量</option>
               </select>
             </div>
           </div>
 
           <fieldset class="control control-wide platform-control">
-            <legend>平台范围</legend>
+            <legend data-i18n="platformRange">平台范围</legend>
             <div class="chip-row" id="platform-filter" role="group" aria-label="筛选硬件平台"></div>
           </fieldset>
         </div>
@@ -536,20 +553,20 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
       <section class="results-section" aria-labelledby="result-title">
         <div class="section-kicker section-kicker-light">
           <span>02</span>
-          <h2 id="result-title">先看结论，再看参数</h2>
-          <p>速度区间为规划估算</p>
+          <h2 id="result-title" data-i18n="resultTitle">先看结论，再看参数</h2>
+          <p data-i18n="speedEstimate">速度区间为规划估算</p>
         </div>
 
         <div class="hero-result" id="hero-result" aria-live="polite">
-          <div class="loading-card">正在计算合适的平台…</div>
+          <div class="loading-card" data-i18n="loading">正在计算合适的平台…</div>
         </div>
 
         <div class="result-toolbar">
-          <p id="result-count">正在整理候选平台</p>
-          <div class="legend" aria-label="适配状态图例">
-            <span><i class="legend-good"></i>舒适</span>
-            <span><i class="legend-tight"></i>临界</span>
-            <span><i class="legend-offload"></i>卸载</span>
+          <p id="result-count" data-i18n="resultCount">正在整理候选平台</p>
+          <div class="legend" aria-label="适配状态图例" data-i18n-aria="legendLabel">
+            <span><i class="legend-good"></i><span data-i18n="comfortable">舒适</span></span>
+            <span><i class="legend-tight"></i><span data-i18n="tight">临界</span></span>
+            <span><i class="legend-offload"></i><span data-i18n="offload">卸载</span></span>
           </div>
         </div>
         <div class="recommendation-list" id="recommendation-list"></div>
@@ -558,29 +575,29 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
       <section class="comparison-section" aria-labelledby="comparison-title">
         <div class="section-kicker">
           <span>03</span>
-          <h2 id="comparison-title">把候选项放在一条线上</h2>
-          <p>点击平台卡片加入或移出对比</p>
+          <h2 id="comparison-title" data-i18n="comparisonTitle">把候选项放在一条线上</h2>
+          <p data-i18n="comparisonHintStatic">点击平台卡片加入或移出对比</p>
         </div>
 
         <div class="table-card">
           <div class="table-headline">
             <div>
               <p class="eyebrow eyebrow-dark">SHORTLIST</p>
-              <h3>平台横向对比</h3>
+              <h3 data-i18n="platformComparison">平台横向对比</h3>
             </div>
-            <p id="comparison-hint">默认展示排名前三的平台</p>
+            <p id="comparison-hint" data-i18n="comparisonHint">默认展示排名前三的平台</p>
           </div>
           <div class="table-scroll" role="region" tabindex="0" aria-label="硬件平台对比表，可横向滚动">
             <table>
               <thead>
                 <tr>
-                  <th scope="col">平台</th>
-                  <th scope="col">适配</th>
-                  <th scope="col">预估速度</th>
-                  <th scope="col">可用内存</th>
-                  <th scope="col">带宽</th>
-                  <th scope="col">整机估价</th>
-                  <th scope="col">主要瓶颈</th>
+                  <th scope="col" data-i18n="tablePlatform">平台</th>
+                  <th scope="col" data-i18n="tableFit">适配</th>
+                  <th scope="col" data-i18n="tableSpeed">预估速度</th>
+                  <th scope="col" data-i18n="tableMemory">可用内存</th>
+                  <th scope="col" data-i18n="tableBandwidth">带宽</th>
+                  <th scope="col" data-i18n="tablePrice">整机估价</th>
+                  <th scope="col" data-i18n="tableBottleneck">主要瓶颈</th>
                 </tr>
               </thead>
               <tbody id="comparison-body"></tbody>
@@ -592,31 +609,31 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
       <section class="method-section" aria-labelledby="method-title">
         <div class="method-intro">
           <p class="eyebrow">READ THE ASSUMPTIONS</p>
-          <h2 id="method-title">这是决策预估，<br>不是跑分排行榜。</h2>
-          <p>同一块硬件会因框架、驱动、上下文、并发、散热和模型格式产生明显差异。这里的目标是帮你排除不合理组合，并得到值得实测的候选清单。</p>
+          <h2 id="method-title"><span data-i18n="methodTitleA">这是决策预估，</span><br><span data-i18n="methodTitleB">不是跑分排行榜。</span></h2>
+          <p data-i18n="methodLede">同一块硬件会因框架、驱动、上下文、并发、散热和模型格式产生明显差异。这里的目标是帮你排除不合理组合，并得到值得实测的候选清单。</p>
         </div>
         <div class="method-details">
           <details open>
-            <summary>容量怎么算？</summary>
-            <p>总需求 = 量化权重 + KV Cache + 运行时占用 + 8% 安全边际。MoE 的全部专家权重仍需驻留，因此容量按总参数计算。</p>
+            <summary data-i18n="capacityQuestion">容量怎么算？</summary>
+            <p data-i18n="capacityAnswer">总需求 = 量化权重 + KV Cache + 运行时占用 + 8% 安全边际。MoE 的全部专家权重仍需驻留，因此容量按总参数计算。</p>
           </details>
           <details>
-            <summary>速度怎么算？</summary>
-            <p>以单用户 decode 为目标，从内存带宽和后端效率估算，并加入小模型计算上限。MoE 速度按激活参数估算；CPU/系统内存卸载会施加显著惩罚。</p>
+            <summary data-i18n="speedQuestion">速度怎么算？</summary>
+            <p data-i18n="speedAnswer">以单用户 decode 为目标，从内存带宽和后端效率估算，并加入小模型计算上限。MoE 速度按激活参数估算；CPU/系统内存卸载会施加显著惩罚。</p>
           </details>
           <details>
-            <summary>价格代表什么？</summary>
-            <p>价格为 2026 年 7 月中国大陆可购整机的规划估价，不是实时报价。显卡平台包含基础主机，专业方案按典型工作站配置估算。</p>
+            <summary data-i18n="priceQuestion">价格代表什么？</summary>
+            <p data-i18n="priceAnswer">价格为 2026 年 7 月中国大陆可购整机的规划估价，不是实时报价。显卡平台包含基础主机，专业方案按典型工作站配置估算。</p>
           </details>
           <details>
-            <summary>我该如何验证？</summary>
-            <p>锁定 2–3 个候选后，用相同 GGUF/MLX/FP8 模型、相同上下文和相同采样参数实测 prompt 与 decode 速度，再测持续负载功耗和噪声。</p>
+            <summary data-i18n="verifyQuestion">我该如何验证？</summary>
+            <p data-i18n="verifyAnswer">锁定 2–3 个候选后，用相同 GGUF/MLX/FP8 模型、相同上下文和相同采样参数实测 prompt 与 decode 速度，再测持续负载功耗和噪声。</p>
           </details>
         </div>
         <div class="sources-block">
           <div class="sources-heading">
-            <h3>官方资料</h3>
-            <span>参数与硬件规格来源</span>
+            <h3 data-i18n="sourcesTitle">官方资料</h3>
+            <span data-i18n="sourcesSubtitle">参数与硬件规格来源</span>
           </div>
           <div class="source-list" id="source-list"></div>
         </div>
@@ -628,8 +645,8 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
         <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTciIGZpbGw9IiNkOGZmNTkiLz4KICA8cGF0aCBkPSJNMTcgMThoMTF2OGg4di04aDExdjI4SDM2di05aC04djlIMTdWMThabTExIDEwdjdoOHYtN2gtOFoiIGZpbGw9IiMxNzE3MTQiLz4KICA8Y2lyY2xlIGN4PSI0NyIgY3k9IjE3IiByPSI1IiBmaWxsPSIjZmY3NzU1IiBzdHJva2U9IiMxNzE3MTQiIHN0cm9rZS13aWR0aD0iMyIvPgo8L3N2Zz4K" alt="" width="28" height="28">
         <span>LLM Hardware Lab</span>
       </div>
-      <p>把“我想跑什么”变成“我该买什么”。</p>
-      <a href="#top">回到顶部 ↑</a>
+      <p data-i18n="footerTagline">把“我想跑什么”变成“我该买什么”。</p>
+      <a href="#top" data-i18n="backTop">回到顶部 ↑</a>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -637,6 +654,69 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
     <script>(() => {
   // src/data.js
   var DATA_UPDATED = "2026-07-10";
+  var CURRENT_LANGUAGE = "zh";
+  var I18N = {
+    zh: {
+      skipLink: "跳到主要内容", dataUpdated: "数据更新 · 2026.07", toggleLabel: "切换到英文",
+      heroTitleA: "别只问“能不能跑”。", heroTitleB: "要问跑得值不值。",
+      heroLede: "把模型参数、量化、上下文、内存带宽与整机成本放进同一把尺子。先估容量，再看速度，最后算投入。",
+      share: "复制当前方案", reset: "恢复默认", decisionTitle: "设定你的部署目标", recalculate: "所有结果会即时重算",
+      modelLabel: "运行哪个模型？", modelHelp: "选择后会显示模型架构、参数与适用场景", quantLabel: "量化精度", contextLabel: "上下文长度",
+      modelLimit: "模型上限", budgetLabel: "整机预算", priorityLabel: "优先考虑", priorityBalanced: "综合平衡", priorityValue: "性价比",
+      prioritySpeed: "生成速度", priorityCapacity: "大内存容量", platformRange: "平台范围", resultTitle: "先看结论，再看参数",
+      speedEstimate: "速度区间为规划估算", loading: "正在计算合适的平台…", resultCount: "正在整理候选平台", legendLabel: "适配状态图例",
+      comfortable: "舒适", tight: "临界", offload: "卸载", comparisonTitle: "把候选项放在一条线上", comparisonHintStatic: "点击平台卡片加入或移出对比",
+      platformComparison: "平台横向对比", comparisonHint: "默认展示排名前三的平台", tablePlatform: "平台", tableFit: "适配", tableSpeed: "预估速度",
+      tableMemory: "可用内存", tableBandwidth: "带宽", tablePrice: "整机估价", tableBottleneck: "主要瓶颈", methodTitleA: "这是决策预估，",
+      methodTitleB: "不是跑分排行榜。", methodLede: "同一块硬件会因框架、驱动、上下文、并发、散热和模型格式产生明显差异。这里的目标是帮你排除不合理组合，并得到值得实测的候选清单。",
+      capacityQuestion: "容量怎么算？", capacityAnswer: "总需求 = 量化权重 + KV Cache + 运行时占用 + 8% 安全边际。MoE 的全部专家权重仍需驻留，因此容量按总参数计算。",
+      speedQuestion: "速度怎么算？", speedAnswer: "以单用户 decode 为目标，从内存带宽和后端效率估算，并加入小模型计算上限。MoE 速度按激活参数估算；CPU/系统内存卸载会施加显著惩罚。",
+      priceQuestion: "价格代表什么？", priceAnswer: "价格为 2026 年 7 月中国大陆可购整机的规划估价，不是实时报价。显卡平台包含基础主机，专业方案按典型工作站配置估算。",
+      verifyQuestion: "我该如何验证？", verifyAnswer: "锁定 2–3 个候选后，用相同 GGUF/MLX/FP8 模型、相同上下文和相同采样参数实测 prompt 与 decode 速度，再测持续负载功耗和噪声。",
+      sourcesTitle: "官方资料", sourcesSubtitle: "参数与硬件规格来源", footerTagline: "把“我想跑什么”变成“我该买什么”。", backTop: "回到顶部 ↑",
+      model: "Model", models: "models", candidate: "candidates", runnable: "runnable", withinBudget: "within budget", selected: "Selected",
+      bestMatch: "BEST MATCH", modelNeed: "Model requirement", availableMemory: "Available memory", systemPlan: "System plan", context: "context",
+      budgetRemaining: "Budget remaining", overBudget: "Over budget", decodeSpeed: "EST. DECODE SPEED", singleUser: "tokens / sec · single-user estimate",
+      low: "LOW", high: "HIGH", estimatedSpeed: "Estimated speed", systemMemory: "Available memory", bandwidth: "Memory bandwidth", price: "System price",
+      noPlatform: "No comparable platform is available for the current filters.", noCandidates: "No candidate platforms match the current filters. Try another platform range.",
+      keepOne: "Keep at least one platform in the comparison", maxFour: "Compare up to 4 platforms at a time", resetDone: "Default configuration restored", copied: "方案链接已复制",
+      selectedHint: "Selected {n} / 4; click platform cards above to adjust", defaultHint: "Top three platforms are shown by default", chooseOne: "Select at least one platform.",
+      unsupported: "Format unsupported", unavailable: "Not recommended", comfortableFit: "Comfortable", tightFit: "Tight", offloadFit: "Needs offload",
+      unsupportedDetail: "The selected backend does not declare support for this quantization format", unavailableDetail: "The current configuration cannot reliably fit the model",
+      comfortableDetail: "Enough capacity remains for context and background usage", tightDetail: "It fits, but long context or concurrency may hit the limit", offloadDetail: "Part of the weights will use system memory, reducing speed"
+    },
+    en: {
+      skipLink: "Skip to main content", dataUpdated: "Data updated · 2026.07", toggleLabel: "切换到中文",
+      heroTitleA: "Don't just ask “can it run?”.", heroTitleB: "Ask if it's worth running.",
+      heroLede: "Put model size, quantization, context, memory bandwidth, and system cost on one scale. Estimate capacity first, then speed, then the investment.",
+      share: "Copy current setup", reset: "Reset defaults", decisionTitle: "Set your deployment goal", recalculate: "Results recalculate instantly",
+      modelLabel: "Which model will you run?", modelHelp: "Choose a model to see its architecture, parameters, and use cases", quantLabel: "Quantization", contextLabel: "Context length",
+      modelLimit: "Model limit", budgetLabel: "System budget", priorityLabel: "Prioritize", priorityBalanced: "Balanced", priorityValue: "Value for money",
+      prioritySpeed: "Generation speed", priorityCapacity: "Memory capacity", platformRange: "Platform range", resultTitle: "Start with the answer, then inspect the numbers",
+      speedEstimate: "Speed ranges are planning estimates", loading: "Calculating suitable platforms…", resultCount: "Organizing candidate platforms", legendLabel: "Fit status legend",
+      comfortable: "Comfortable", tight: "Tight", offload: "Offload", comparisonTitle: "Put the candidates on one line", comparisonHintStatic: "Click platform cards to add or remove them from comparison",
+      platformComparison: "Platform comparison", comparisonHint: "Top three platforms are shown by default", tablePlatform: "Platform", tableFit: "Fit", tableSpeed: "Estimated speed",
+      tableMemory: "Available memory", tableBandwidth: "Bandwidth", tablePrice: "System price", tableBottleneck: "Main bottleneck", methodTitleA: "This is a planning estimate,",
+      methodTitleB: "not a benchmark leaderboard.", methodLede: "The same hardware can vary significantly with frameworks, drivers, context, concurrency, cooling, and model formats. The goal is to rule out poor combinations and create a shortlist worth testing.",
+      capacityQuestion: "How is capacity calculated?", capacityAnswer: "Total requirement = quantized weights + KV cache + runtime usage + an 8% safety margin. All MoE expert weights must remain resident, so capacity uses total parameters.",
+      speedQuestion: "How is speed calculated?", speedAnswer: "The estimate targets single-user decode using memory bandwidth and backend efficiency, with a compute cap for smaller models. MoE speed uses active parameters; CPU/system-memory offload receives a significant penalty.",
+      priceQuestion: "What does the price mean?", priceAnswer: "Prices are planning estimates for complete systems available in mainland China in July 2026, not live quotes. GPU platforms include a base system; professional options use typical workstation configurations.",
+      verifyQuestion: "How should I validate a choice?", verifyAnswer: "After selecting 2–3 candidates, benchmark prompt and decode speed with the same GGUF/MLX/FP8 model, context, and sampling settings. Then measure sustained power and noise.",
+      sourcesTitle: "Official sources", sourcesSubtitle: "Model and hardware specifications", footerTagline: "Turn “what do I want to run?” into “what should I buy?”.", backTop: "Back to top ↑",
+      model: "Model", models: "models", candidate: "candidates", runnable: "runnable", withinBudget: "within budget", selected: "Selected", bestMatch: "BEST MATCH", modelNeed: "Model requirement", availableMemory: "Available memory", systemPlan: "System plan", context: "context", budgetRemaining: "Budget remaining", overBudget: "Over budget", decodeSpeed: "EST. DECODE SPEED", singleUser: "tokens / sec · single-user estimate", low: "LOW", high: "HIGH", estimatedSpeed: "Estimated speed", systemMemory: "Available memory", bandwidth: "Memory bandwidth", price: "System price", noPlatform: "No comparable platform is available for the current filters.", noCandidates: "No candidate platforms match the current filters. Try another platform range.", keepOne: "Keep at least one platform in the comparison", maxFour: "Compare up to 4 platforms at a time", resetDone: "Default configuration restored", copied: "Setup link copied", selectedHint: "Selected {n} / 4; click platform cards above to adjust", defaultHint: "Top three platforms are shown by default", chooseOne: "Select at least one platform.", unsupported: "Format unsupported", unavailable: "Not recommended", comfortableFit: "Comfortable", tightFit: "Tight", offloadFit: "Needs offload", unsupportedDetail: "The selected backend does not declare support for this quantization format", unavailableDetail: "The current configuration cannot reliably fit the model", comfortableDetail: "Enough capacity remains for context and background usage", tightDetail: "It fits, but long context or concurrency may hit the limit", offloadDetail: "Part of the weights will use system memory, reducing speed"
+    }
+  };
+  function tr(key, vars = {}) {
+    let value = I18N[CURRENT_LANGUAGE][key] ?? I18N.zh[key] ?? key;
+    return Object.entries(vars).reduce((text, [name, replacement]) => text.replace(`{${name}}`, String(replacement)), value);
+  }
+  function applyLanguage() {
+    document.documentElement.lang = CURRENT_LANGUAGE === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-i18n]").forEach((element) => { element.textContent = tr(element.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-aria]").forEach((element) => { element.setAttribute("aria-label", tr(element.dataset.i18nAria)); });
+    const toggle = document.querySelector("#language-toggle");
+    if (toggle) { toggle.textContent = CURRENT_LANGUAGE === "zh" ? "EN" : "中文"; toggle.setAttribute("aria-label", tr("toggleLabel")); }
+  }
   var LOCAL_QUANT_IDS = ["q4", "q5", "q8", "fp16"];
   var CUDA_QUANT_IDS = ["q4", "q5", "q8", "fp8", "fp16"];
   var QUANTIZATIONS = [
@@ -1360,6 +1440,17 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
     unavailable: { label: "\u4E0D\u5EFA\u8BAE", detail: "\u5F53\u524D\u914D\u7F6E\u65E0\u6CD5\u53EF\u9760\u5BB9\u7EB3\u6A21\u578B\u4E0E\u8FD0\u884C\u65F6" },
     unsupported: { label: "\u683C\u5F0F\u4E0D\u517C\u5BB9", detail: "\u6240\u9009\u540E\u7AEF\u672A\u58F0\u660E\u652F\u6301\u8FD9\u79CD\u91CF\u5316\u683C\u5F0F" }
   };
+  function fitMeta(status) {
+    if (CURRENT_LANGUAGE === "zh") return FIT_META[status];
+    const map = {
+      comfortable: { label: tr("comfortableFit"), detail: tr("comfortableDetail") },
+      tight: { label: tr("tightFit"), detail: tr("tightDetail") },
+      offload: { label: tr("offloadFit"), detail: tr("offloadDetail") },
+      unavailable: { label: tr("unavailable"), detail: tr("unavailableDetail") },
+      unsupported: { label: tr("unsupported"), detail: tr("unsupportedDetail") }
+    };
+    return map[status] ?? FIT_META[status];
+  }
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
   }
@@ -1411,7 +1502,7 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
     return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
   }
   function formatCny(value) {
-    return new Intl.NumberFormat("zh-CN", {
+    return new Intl.NumberFormat(CURRENT_LANGUAGE === "zh" ? "zh-CN" : "en-US", {
       style: "currency",
       currency: "CNY",
       maximumFractionDigits: 0
@@ -1445,6 +1536,7 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
       sourceList: document.querySelector("#source-list"),
       share: document.querySelector("#share-button"),
       reset: document.querySelector("#reset-button"),
+      languageToggle: document.querySelector("#language-toggle"),
       toast: document.querySelector("#toast")
     };
     let state = readState(currentSearch());
@@ -1496,35 +1588,35 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
       const best = ranked[0];
       const model = MODELS.find((item) => item.id === state.model);
       if (!best) {
-        elements.heroResult.innerHTML = '<div class="loading-card">\u5F53\u524D\u7B5B\u9009\u6CA1\u6709\u53EF\u6BD4\u8F83\u7684\u5E73\u53F0\u3002</div>';
+        elements.heroResult.innerHTML = `<div class="loading-card">${tr("noPlatform")}</div>`;
         return;
       }
-      const fit = FIT_META[best.fit.status];
-      const budgetCopy = best.platform.priceCny <= state.budget ? `\u9884\u7B97\u5185\u4F59\u91CF ${formatCny(state.budget - best.platform.priceCny)}` : `\u8D85\u9884\u7B97 ${formatCny(best.platform.priceCny - state.budget)}`;
+      const fit = fitMeta(best.fit.status);
+      const budgetCopy = best.platform.priceCny <= state.budget ? `${tr("budgetRemaining")} ${formatCny(state.budget - best.platform.priceCny)}` : `${tr("overBudget")} ${formatCny(best.platform.priceCny - state.budget)}`;
       const headline = best.fit.status === "unsupported" ? "\u5F53\u524D\u5E73\u53F0\u4E0D\u652F\u6301\u6240\u9009\u683C\u5F0F" : best.fit.status === "unavailable" ? "\u5F53\u524D\u6CA1\u6709\u53EF\u9760\u7684\u5355\u673A\u65B9\u6848" : best.platform.name;
       const subhead = best.fit.status === "unsupported" ? `${best.platform.backend} \u672A\u58F0\u660E\u652F\u6301 ${QUANTIZATIONS.find((q) => q.id === state.quant).shortLabel}\uFF0C\u8BF7\u6539\u7528 Q4/Q5/Q8 \u6216\u5207\u6362 CUDA \u5E73\u53F0\u3002` : best.fit.status === "unavailable" ? `${model.shortName} \u9700\u8981\u66F4\u591A\u53EF\u7528\u5185\u5B58\uFF0C\u53EF\u964D\u4F4E\u7CBE\u5EA6/\u4E0A\u4E0B\u6587\u6216\u8F6C\u5411\u591A\u673A\u65B9\u6848\u3002` : best.platform.bestFor;
       const speedWidth = Math.min(96, Math.max(4, best.speed.mid / 180 * 100));
       elements.heroResult.innerHTML = `
       <article class="result-feature">
         <div class="feature-main">
-          <p class="feature-label">BEST MATCH \xB7 ${escapeHtml(model.shortName)} / ${escapeHtml(QUANTIZATIONS.find((q) => q.id === state.quant).shortLabel)}</p>
+          <p class="feature-label">${tr("bestMatch")} \xB7 ${escapeHtml(model.shortName)} / ${escapeHtml(QUANTIZATIONS.find((q) => q.id === state.quant).shortLabel)}</p>
           <h3>${escapeHtml(headline)}<span>${escapeHtml(subhead)}</span></h3>
           <p class="fit-line"><span class="fit-badge ${best.fit.status}">${fit.label}</span>${escapeHtml(fit.detail)}</p>
           <div class="feature-metrics">
-            <div class="feature-metric"><span>\u6A21\u578B\u603B\u9700\u6C42</span><strong>${formatGb(best.requirement.requiredGb)}</strong><small>\u542B ${state.context}K \u4E0A\u4E0B\u6587</small></div>
-            <div class="feature-metric"><span>\u5E73\u53F0\u53EF\u7528\u5185\u5B58</span><strong>${formatGb(best.platform.usableMemoryGb)}</strong><small>${escapeHtml(best.platform.backend)}</small></div>
-            <div class="feature-metric"><span>\u6574\u673A\u89C4\u5212\u4EF7</span><strong>${formatCny(best.platform.priceCny)}</strong><small>${escapeHtml(budgetCopy)}</small></div>
+            <div class="feature-metric"><span>${tr("modelNeed")}</span><strong>${formatGb(best.requirement.requiredGb)}</strong><small>${state.context}K ${tr("context")}</small></div>
+            <div class="feature-metric"><span>${tr("availableMemory")}</span><strong>${formatGb(best.platform.usableMemoryGb)}</strong><small>${escapeHtml(best.platform.backend)}</small></div>
+            <div class="feature-metric"><span>${tr("systemPlan")}</span><strong>${formatCny(best.platform.priceCny)}</strong><small>${escapeHtml(budgetCopy)}</small></div>
           </div>
         </div>
         <aside class="feature-aside">
           <div class="speed-number">
-            <span>EST. DECODE SPEED</span>
+            <span>${tr("decodeSpeed")}</span>
             <strong>${best.speed.mid || "\u2014"}</strong>
-            <small>tokens / sec \xB7 \u5355\u7528\u6237\u4F30\u7B97</small>
+            <small>${tr("singleUser")}</small>
           </div>
           <div>
             <div class="speed-rail" style="--speed-width:${speedWidth}%"><i></i></div>
-            <div class="speed-range"><span>${best.speed.low || 0} LOW</span><span>${best.speed.high || 0} HIGH</span></div>
+            <div class="speed-range"><span>${best.speed.low || 0} ${tr("low")}</span><span>${best.speed.high || 0} ${tr("high")}</span></div>
             <p>${escapeHtml(best.platform.caveat)}</p>
           </div>
         </aside>
@@ -1533,9 +1625,9 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
     const renderRecommendations = (ranked, comparisonIds) => {
       const viable = ranked.filter((result) => !["unavailable", "unsupported"].includes(result.fit.status)).length;
       const withinBudget = ranked.filter((result) => result.platform.priceCny <= state.budget && !["unavailable", "unsupported"].includes(result.fit.status)).length;
-      elements.resultCount.textContent = `${ranked.length} \u4E2A\u5019\u9009 \xB7 ${viable} \u4E2A\u53EF\u8FD0\u884C \xB7 ${withinBudget} \u4E2A\u5728\u9884\u7B97\u5185`;
+      elements.resultCount.textContent = `${ranked.length} ${tr("candidate")} \xB7 ${viable} ${tr("runnable")} \xB7 ${withinBudget} ${tr("withinBudget")}`;
       elements.recommendationList.innerHTML = ranked.length ? ranked.slice(0, 9).map((result, index) => {
-        const fit = FIT_META[result.fit.status];
+        const fit = fitMeta(result.fit.status);
         const selected = comparisonIds.includes(result.platform.id);
         return `
           <button class="platform-card" type="button" data-platform-id="${result.platform.id}" aria-pressed="${selected}">
@@ -1543,14 +1635,14 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
             <h4>${escapeHtml(result.platform.name)}</h4>
             <p class="card-backend">${escapeHtml(result.platform.backend)} \xB7 <span class="fit-badge ${result.fit.status}">${fit.label}</span></p>
             <div class="card-metrics">
-              <div><span>\u9884\u4F30\u901F\u5EA6</span><strong>${formatTps(result.speed)} t/s</strong></div>
-              <div><span>\u6574\u673A\u4F30\u4EF7</span><strong>${formatCny(result.platform.priceCny)}</strong></div>
-              <div><span>\u53EF\u7528\u5185\u5B58</span><strong>${formatGb(result.platform.usableMemoryGb)}</strong></div>
-              <div><span>\u5185\u5B58\u5E26\u5BBD</span><strong>${result.platform.bandwidthGbS} GB/s</strong></div>
+              <div><span>${tr("estimatedSpeed")}</span><strong>${formatTps(result.speed)} t/s</strong></div>
+              <div><span>${tr("price")}</span><strong>${formatCny(result.platform.priceCny)}</strong></div>
+              <div><span>${tr("systemMemory")}</span><strong>${formatGb(result.platform.usableMemoryGb)}</strong></div>
+              <div><span>${tr("bandwidth")}</span><strong>${result.platform.bandwidthGbS} GB/s</strong></div>
             </div>
             <p class="card-note">${escapeHtml(result.fit.status === "unsupported" ? `${result.platform.backend} \u672A\u58F0\u660E\u652F\u6301\u6240\u9009\u91CF\u5316\u683C\u5F0F\u3002` : result.platform.caveat)}</p>
           </button>`;
-      }).join("") : '<div class="empty-state">\u5F53\u524D\u7B5B\u9009\u6CA1\u6709\u5019\u9009\u5E73\u53F0\uFF0C\u8BF7\u5207\u6362\u5E73\u53F0\u8303\u56F4\u3002</div>';
+      }).join("") : `<div class="empty-state">${tr("noCandidates")}</div>`;
     };
     const renderComparison = (ranked, comparisonIds) => {
       const resultById = new Map(ranked.map((result) => [result.platform.id, result]));
@@ -1559,9 +1651,9 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
       const fullRanked = rankPlatforms(PLATFORMS, allModel, allQuant, state.context, state.priority, state.budget);
       for (const result of fullRanked) if (!resultById.has(result.platform.id)) resultById.set(result.platform.id, result);
       const selected = comparisonIds.map((id) => resultById.get(id)).filter(Boolean);
-      elements.comparisonHint.textContent = `\u5DF2\u9009 ${selected.length} / 4\uFF1B\u70B9\u51FB\u4E0A\u65B9\u5E73\u53F0\u5361\u7247\u53EF\u8C03\u6574`;
+      elements.comparisonHint.textContent = tr("selectedHint", { n: selected.length });
       elements.comparisonBody.innerHTML = selected.map((result) => {
-        const fit = FIT_META[result.fit.status];
+        const fit = fitMeta(result.fit.status);
         return `
         <tr>
           <td class="table-platform"><strong>${escapeHtml(result.platform.shortName)}</strong><span>${escapeHtml(result.platform.backend)}</span></td>
@@ -1572,7 +1664,7 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
           <td>${formatCny(result.platform.priceCny)}</td>
           <td>${escapeHtml(explainBottleneck(result))}</td>
         </tr>`;
-      }).join("") || '<tr><td colspan="7">\u8BF7\u81F3\u5C11\u9009\u62E9\u4E00\u4E2A\u5E73\u53F0\u3002</td></tr>';
+      }).join("") || `<tr><td colspan="7">${tr("chooseOne")}</td></tr>`;
     };
     const renderSources = (ranked, comparisonIds) => {
       const model = MODELS.find((item) => item.id === state.model);
@@ -1603,7 +1695,14 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
       state = normalizeState({ ...state, [key]: value });
       render();
     };
+    applyLanguage();
     populateControls();
+    elements.languageToggle.addEventListener("click", () => {
+      CURRENT_LANGUAGE = CURRENT_LANGUAGE === "zh" ? "en" : "zh";
+      applyLanguage();
+      populateControls();
+      render({ updateUrl: false });
+    });
     elements.model.addEventListener("change", (event) => updateField("model", event.target.value));
     elements.quant.addEventListener("change", (event) => updateField("quant", event.target.value));
     elements.context.addEventListener("input", (event) => updateField("context", event.target.value));
@@ -1622,13 +1721,13 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
       let next;
       if (current.includes(id)) {
         if (current.length === 1) {
-          showToast("\u5BF9\u6BD4\u8868\u81F3\u5C11\u4FDD\u7559\u4E00\u4E2A\u5E73\u53F0");
+          showToast(tr("keepOne"));
           return;
         }
         next = current.filter((item) => item !== id);
       } else {
         if (current.length >= 4) {
-          showToast("\u6700\u591A\u540C\u65F6\u5BF9\u6BD4 4 \u4E2A\u5E73\u53F0");
+          showToast(tr("maxFour"));
           return;
         }
         next = [...current, id];
@@ -1639,14 +1738,14 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
     elements.reset.addEventListener("click", () => {
       state = { ...DEFAULT_STATE, compare: [] };
       render();
-      showToast("\u5DF2\u6062\u590D\u9ED8\u8BA4\u65B9\u6848");
+      showToast(tr("resetDone"));
     });
     elements.share.addEventListener("click", async () => {
       const url = new URL(location.href);
       url.search = stateToSearchParams(state).toString();
       try {
         await navigator.clipboard.writeText(url.href);
-        showToast("\u5F53\u524D\u65B9\u6848\u94FE\u63A5\u5DF2\u590D\u5236");
+        showToast(tr("copied"));
       } catch {
         const input = document.createElement("textarea");
         input.value = url.href;
@@ -1657,7 +1756,7 @@ noscript { display: block; padding: 14px; text-align: center; color: #fff; backg
         input.select();
         document.execCommand("copy");
         input.remove();
-        showToast("\u5F53\u524D\u65B9\u6848\u94FE\u63A5\u5DF2\u590D\u5236");
+        showToast(tr("copied"));
       }
     });
     render({ updateUrl: false });
